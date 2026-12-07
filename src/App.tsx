@@ -15,6 +15,7 @@ import AcquisitionClients from './pages/AcquisitionClients'
 import MarketingDigital from './pages/MarketingDigital'
 import RendezVousQualifies from './pages/RendezVousQualifies'
 import APropos from './pages/APropos'
+import MentionsLegales from './pages/MentionsLegales'
 import NotFound from './pages/NotFound'
 import ScrollToTop from './components/ScrollToTop'
 import SeoManager from './components/SeoManager'
@@ -43,7 +44,8 @@ export default function App() {
         <Route path="/service-ui-ux" element={<ServiceUIUX />} />
         <Route path="/seo-aeo-geo" element={<SeoAeoGeo />} />
         <Route path="/strategie-digitale" element={<StrategieDigitale />} />
-        <Route path="/publicite-digitale" element={<PubliciteDigitale />} /> {/* <-- AJOUTÉ */}
+        <Route path="/publicite-digitale" element={<PubliciteDigitale />} />
+        <Route path="/mentions-legales" element={<MentionsLegales />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
