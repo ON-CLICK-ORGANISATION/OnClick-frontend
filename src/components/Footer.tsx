@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react'
 import InstallAppLink from './InstallAppLink'
+import { openCookiePreferences } from './CookieConsent'
 
 const footerLinks = {
   pages: [
@@ -20,12 +21,6 @@ const footerLinks = {
     { label: 'Marketing digital', path: '/marketing-digital/' },
     { label: 'Rendez-vous qualifiés', path: '/rendez-vous-qualifies/' },
     { label: 'À propos', path: '/a-propos/' },
-  ],
-  legal: [
-    'Mentions légales',
-    'Politique de confidentialité',
-    'CGV',
-    'RGPD',
   ],
 }
 
@@ -166,14 +161,32 @@ export default function Footer() {
               © {year} ONLY CLIK. Tous droits réservés.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-5">
-              {footerLinks.legal.map((l, i) => (
-                <span
-                  key={i}
-                  className="text-2xs cursor-pointer whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
-                >
-                  {l}
-                </span>
-              ))}
+              <Link
+                to="/mentions-legales/"
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                Mentions légales
+              </Link>
+              <Link
+                to="/politique-de-confidentialite/"
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                Politique de confidentialité
+              </Link>
+              <span className="text-2xs whitespace-nowrap text-white/40">CGV</span>
+              <Link
+                to="/politique-de-confidentialite/"
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                RGPD
+              </Link>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                Cookies
+              </button>
             </div>
           </div>
         </div>

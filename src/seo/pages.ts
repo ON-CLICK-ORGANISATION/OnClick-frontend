@@ -147,6 +147,22 @@ export const seoPages: PageSeo[] = [
     breadcrumb: 'Publicité digitale',
     service: 'Publicité digitale',
   },
+  {
+    path: '/mentions-legales/',
+    title: 'Mentions légales',
+    description:
+      'Consultez les mentions légales du site OnlyClik : éditeur, hébergeur, propriété intellectuelle, données personnelles, cookies et droit applicable.',
+    breadcrumb: 'Mentions légales',
+    schemaType: 'WebPage',
+  },
+  {
+    path: '/politique-de-confidentialite/',
+    title: 'Politique de confidentialité et RGPD',
+    description:
+      'Découvrez comment OnlyClik collecte, utilise, protège et conserve vos données personnelles ainsi que vos droits au titre du RGPD.',
+    breadcrumb: 'Politique de confidentialité',
+    schemaType: 'WebPage',
+  },
 ]
 
 export function fullTitle(page: PageSeo): string {
