@@ -16,6 +16,7 @@ import MarketingDigital from './pages/MarketingDigital'
 import RendezVousQualifies from './pages/RendezVousQualifies'
 import APropos from './pages/APropos'
 import MentionsLegales from './pages/MentionsLegales'
+import PolitiqueConfidentialite from './pages/PolitiqueConfidentialite'
 import NotFound from './pages/NotFound'
 import ScrollToTop from './components/ScrollToTop'
 import SeoManager from './components/SeoManager'
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/strategie-digitale" element={<StrategieDigitale />} />
         <Route path="/publicite-digitale" element={<PubliciteDigitale />} />
         <Route path="/mentions-legales" element={<MentionsLegales />} />
+        <Route path="/politique-de-confidentialite" element={<PolitiqueConfidentialite />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>

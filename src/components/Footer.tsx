@@ -166,9 +166,19 @@ export default function Footer() {
               >
                 Mentions légales
               </Link>
-              <span className="text-2xs whitespace-nowrap text-white/40">Politique de confidentialité</span>
+              <Link
+                to="/politique-de-confidentialite/"
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                Politique de confidentialité
+              </Link>
               <span className="text-2xs whitespace-nowrap text-white/40">CGV</span>
-              <span className="text-2xs whitespace-nowrap text-white/40">RGPD</span>
+              <Link
+                to="/politique-de-confidentialite/"
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                RGPD
+              </Link>
             </div>
           </div>
         </div>

@@ -155,6 +155,14 @@ export const seoPages: PageSeo[] = [
     breadcrumb: 'Mentions légales',
     schemaType: 'WebPage',
   },
+  {
+    path: '/politique-de-confidentialite/',
+    title: 'Politique de confidentialité et RGPD',
+    description:
+      'Découvrez comment OnlyClik collecte, utilise, protège et conserve vos données personnelles ainsi que vos droits au titre du RGPD.',
+    breadcrumb: 'Politique de confidentialité',
+    schemaType: 'WebPage',
+  },
 ]
 
 export function fullTitle(page: PageSeo): string {
