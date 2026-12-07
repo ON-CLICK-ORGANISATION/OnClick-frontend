@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react'
 import InstallAppLink from './InstallAppLink'
+import { openCookiePreferences } from './CookieConsent'
 
 const footerLinks = {
   pages: [
@@ -179,6 +180,13 @@ export default function Footer() {
               >
                 RGPD
               </Link>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="text-2xs whitespace-nowrap transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                Cookies
+              </button>
             </div>
           </div>
         </div>

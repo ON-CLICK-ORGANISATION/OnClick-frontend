@@ -67,7 +67,18 @@ export default function PolitiqueConfidentialite() {
     },
     {
       title: '8. Cookies',
-      content: <p>Lors de votre première visite, un bandeau vous permet d’accepter ou de refuser les cookies non essentiels. Vous pouvez modifier votre choix à tout moment depuis ce bandeau ou les paramètres de votre navigateur. Les cookies strictement nécessaires au fonctionnement du site ne demandent pas de consentement.</p>,
+      content: (
+        <>
+          <p>Conformément aux exigences européennes et à la réglementation applicable en France, les traceurs sont distingués selon leur finalité :</p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li><strong>Cookies strictement nécessaires :</strong> ils permettent au site de fonctionner correctement et ne nécessitent pas de consentement préalable.</li>
+            <li><strong>Cookies facultatifs :</strong> mesure d’audience, statistiques ou amélioration des fonctionnalités. Ils sont bloqués jusqu’à votre consentement libre, spécifique, éclairé et univoque.</li>
+          </ul>
+          <p className="mt-4">Lors de votre première visite, un bandeau vous permet d’accepter tous les cookies ou de les refuser. Vous pouvez également rouvrir vos préférences à tout moment depuis le lien « Cookies » visible en bas de page.</p>
+          <p className="mt-4">Pour les cookies soumis à consentement, vous pouvez retirer votre accord à tout moment, avec effet pour l’avenir, sans incidence sur les traitements déjà réalisés. Vous pouvez également supprimer les cookies ou les bloquer depuis les paramètres de votre navigateur.</p>
+          <p className="mt-4">Le consentement est conservé pendant une durée limitée conformément aux recommandations applicables. Le délai maximal indiqué pour les cookies non essentiels est de 13 mois. À l’issue de cette période, votre consentement pourra vous être de nouveau demandé.</p>
+        </>
+      ),
     },
     {
       title: '9. Modification de la politique',

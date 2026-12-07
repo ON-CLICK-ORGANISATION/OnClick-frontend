@@ -45,7 +45,7 @@ export default function MentionsLegales() {
     },
     {
       title: 'Cookies',
-      content: <p>Le site peut utiliser des cookies pour mesurer l’audience et améliorer la navigation. Les cookies non essentiels ne sont déposés qu’avec votre accord, que vous pouvez retirer à tout moment.</p>,
+      content: <p>Le site utilise des cookies strictement nécessaires à son fonctionnement. Les cookies non essentiels ne sont déposés qu’après votre consentement, que vous pouvez retirer ou modifier à tout moment depuis le lien « Cookies » disponible en bas de page. Pour plus d’informations, consultez notre <a className="font-medium hover:text-primary" href="/politique-de-confidentialite/">Politique de confidentialité</a>.</p>,
     },
     {
       title: 'Responsabilité',
