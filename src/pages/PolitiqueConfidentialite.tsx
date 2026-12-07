@@ -1,7 +1,11 @@
+import { Cookie, Database, LockKeyhole, Scale, ShieldCheck, TimerReset, UserRoundCheck } from 'lucide-react'
+
 export default function PolitiqueConfidentialite() {
   const sections = [
     {
-      title: '1. Responsable du traitement',
+      id: 'responsable',
+      icon: ShieldCheck,
+      title: 'Responsable du traitement',
       content: (
         <>
           <p>Les données personnelles collectées sur le site <strong>www.onlyclik.com</strong> sont traitées par <strong>Only Cloz</strong> (nom commercial OnlyClik), EURL au capital de 1 000 €, RCS Tours 130 043 474, 310 route de la Lande, 37460 Genillé, représentée par Paul Lelievre, gérant.</p>
@@ -10,97 +14,158 @@ export default function PolitiqueConfidentialite() {
       ),
     },
     {
-      title: '2. Données collectées',
+      id: 'donnees',
+      icon: Database,
+      title: 'Données collectées',
       content: (
         <>
           <p>Nous collectons uniquement les données que vous nous transmettez via le formulaire de contact ou par email :</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5"><li>Nom et prénom</li><li>Adresse email</li><li>Numéro de téléphone</li><li>Nom de l’entreprise</li><li>Contenu de votre message</li></ul>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {['Nom et prénom', 'Adresse email', 'Numéro de téléphone', 'Nom de l’entreprise', 'Contenu de votre message'].map((item) => (
+              <li key={item} className="rounded-xl bg-mist px-4 py-3 text-foreground/80">{item}</li>
+            ))}
+          </ul>
           <p className="mt-4">Nous collectons aussi des données de navigation (pages consultées, type d’appareil, adresse IP) via des cookies, uniquement avec votre accord pour les cookies non essentiels.</p>
         </>
       ),
     },
     {
-      title: '3. Pourquoi nous utilisons vos données',
+      id: 'utilisation',
+      icon: Scale,
+      title: 'Pourquoi nous utilisons vos données',
       content: (
-        <ul className="list-disc space-y-2 pl-5">
-          <li>Répondre à votre demande et vous recontacter : base légale, votre consentement et les mesures précontractuelles prises à votre demande.</li>
-          <li>Établir un devis et exécuter nos prestations : base légale, l’exécution du contrat.</li>
-          <li>Mesurer l’audience du site et l’améliorer : base légale, votre consentement.</li>
-          <li>Respecter nos obligations comptables et fiscales : base légale, l’obligation légale.</li>
+        <ul className="grid gap-3">
+          {[
+            'Répondre à votre demande et vous recontacter : votre consentement et les mesures précontractuelles prises à votre demande.',
+            'Établir un devis et exécuter nos prestations : l’exécution du contrat.',
+            'Mesurer l’audience du site et l’améliorer : votre consentement.',
+            'Respecter nos obligations comptables et fiscales : une obligation légale.',
+          ].map((item) => <li key={item} className="rounded-2xl border border-border/70 px-4 py-3">{item}</li>)}
         </ul>
       ),
     },
     {
-      title: '4. Qui a accès à vos données',
+      id: 'destinataires',
+      icon: UserRoundCheck,
+      title: 'Qui a accès à vos données',
       content: (
         <>
           <p>Vos données sont réservées à Only Cloz et à ses équipes. Elles ne sont jamais vendues ni louées. Elles peuvent être transmises uniquement aux prestataires techniques nécessaires au fonctionnement du site et de nos services :</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5"><li>OVH SAS, hébergeur du site (Roubaix, France)</li><li>Nos outils de gestion de la relation client et de téléphonie</li></ul>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2"><li className="rounded-xl bg-mist px-4 py-3">OVH SAS, hébergeur du site (Roubaix, France)</li><li className="rounded-xl bg-mist px-4 py-3">Nos outils de gestion de la relation client et de téléphonie</li></ul>
         </>
       ),
     },
     {
-      title: '5. Durée de conservation',
+      id: 'conservation',
+      icon: TimerReset,
+      title: 'Durée de conservation',
       content: (
-        <ul className="list-disc space-y-1 pl-5">
-          <li>Demandes de contact et prospects : 3 ans à compter du dernier échange.</li>
-          <li>Clients : durée de la relation commerciale, puis 3 ans.</li>
-          <li>Factures et pièces comptables : 10 ans.</li>
-          <li>Cookies : 13 mois maximum.</li>
-        </ul>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-mist p-4"><dt className="font-semibold">Demandes et prospects</dt><dd className="mt-1 text-foreground/70">3 ans à compter du dernier échange</dd></div>
+          <div className="rounded-2xl bg-mist p-4"><dt className="font-semibold">Clients</dt><dd className="mt-1 text-foreground/70">Durée de la relation, puis 3 ans</dd></div>
+          <div className="rounded-2xl bg-mist p-4"><dt className="font-semibold">Factures</dt><dd className="mt-1 text-foreground/70">10 ans</dd></div>
+          <div className="rounded-2xl bg-mist p-4"><dt className="font-semibold">Cookies</dt><dd className="mt-1 text-foreground/70">13 mois maximum</dd></div>
+        </dl>
       ),
     },
     {
-      title: '6. Sécurité',
+      id: 'securite',
+      icon: LockKeyhole,
+      title: 'Sécurité',
       content: <p>Nous mettons en place des mesures techniques et organisationnelles pour protéger vos données : accès limité aux seules personnes qui en ont besoin, mots de passe robustes, hébergement sécurisé.</p>,
     },
     {
-      title: '7. Vos droits',
+      id: 'droits',
+      icon: UserRoundCheck,
+      title: 'Vos droits',
       content: (
         <>
           <p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez des droits suivants :</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5"><li>Droit d’accès à vos données</li><li>Droit de rectification</li><li>Droit à l’effacement</li><li>Droit d’opposition et de limitation du traitement</li><li>Droit à la portabilité</li><li>Droit de retirer votre consentement à tout moment</li></ul>
-          <p className="mt-4">Pour exercer ces droits, écrivez à <a className="font-medium hover:text-primary" href="mailto:contact@onlyclik.com">contact@onlyclik.com</a> en précisant votre demande. Nous répondons sous un mois maximum.</p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            {['Accès', 'Rectification', 'Effacement', 'Opposition et limitation', 'Portabilité', 'Retrait du consentement'].map((right) => (
+              <div key={right} className="flex items-center gap-3 rounded-xl bg-mist px-4 py-3"><span className="size-2 rounded-full bg-primary" /><span>{right}</span></div>
+            ))}
+          </div>
+          <p className="mt-5">Pour exercer ces droits, écrivez à <a className="font-medium hover:text-primary" href="mailto:contact@onlyclik.com">contact@onlyclik.com</a>. Nous répondons sous un mois maximum.</p>
           <p className="mt-4">Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la CNIL : <a className="font-medium hover:text-primary" href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
         </>
       ),
     },
     {
-      title: '8. Cookies',
+      id: 'cookies',
+      icon: Cookie,
+      title: 'Cookies',
       content: (
         <>
           <p>Conformément aux exigences européennes et à la réglementation applicable en France, les traceurs sont distingués selon leur finalité :</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li><strong>Cookies strictement nécessaires :</strong> ils permettent au site de fonctionner correctement et ne nécessitent pas de consentement préalable.</li>
-            <li><strong>Cookies facultatifs :</strong> mesure d’audience, statistiques ou amélioration des fonctionnalités. Ils sont bloqués jusqu’à votre consentement libre, spécifique, éclairé et univoque.</li>
-          </ul>
-          <p className="mt-4">Lors de votre première visite, un bandeau vous permet d’accepter tous les cookies ou de les refuser. Vous pouvez également rouvrir vos préférences à tout moment depuis le lien « Cookies » visible en bas de page.</p>
-          <p className="mt-4">Pour les cookies soumis à consentement, vous pouvez retirer votre accord à tout moment, avec effet pour l’avenir, sans incidence sur les traitements déjà réalisés. Vous pouvez également supprimer les cookies ou les bloquer depuis les paramètres de votre navigateur.</p>
-          <p className="mt-4">Le consentement est conservé pendant une durée limitée conformément aux recommandations applicables. Le délai maximal indiqué pour les cookies non essentiels est de 13 mois. À l’issue de cette période, votre consentement pourra vous être de nouveau demandé.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border p-4"><strong>Strictement nécessaires</strong><p className="mt-2">Ils permettent au site de fonctionner correctement et ne nécessitent pas de consentement préalable.</p></div>
+            <div className="rounded-2xl border border-border p-4"><strong>Cookies facultatifs</strong><p className="mt-2">Mesure d’audience, statistiques ou amélioration des fonctionnalités, bloqués jusqu’à votre consentement.</p></div>
+          </div>
+          <p className="mt-5">Lors de votre première visite, un bandeau vous permet d’accepter tous les cookies ou de les refuser. Vous pouvez rouvrir vos préférences depuis le lien « Cookies » visible en bas de page.</p>
+          <p className="mt-4">Vous pouvez retirer votre accord à tout moment, avec effet pour l’avenir. Vous pouvez aussi supprimer les cookies ou les bloquer depuis les paramètres de votre navigateur.</p>
+          <p className="mt-4">Le consentement est conservé pendant une durée limitée conformément aux recommandations applicables. Le délai maximal pour les cookies non essentiels est de 13 mois, après quoi votre accord pourra vous être de nouveau demandé.</p>
         </>
       ),
     },
     {
-      title: '9. Modification de la politique',
-      content: <><p>Cette politique peut être mise à jour. La version en vigueur est celle publiée sur le site.</p><p className="mt-4 font-medium">Dernière mise à jour : 7 décembre 2026.</p></>,
+      id: 'modification',
+      icon: Scale,
+      title: 'Modification de la politique',
+      content: <><p>Cette politique peut être mise à jour. La version en vigueur est celle publiée sur le site.</p><p className="mt-4 rounded-xl bg-mist px-4 py-3 font-medium">Dernière mise à jour : 7 décembre 2026.</p></>,
     },
   ]
 
   return (
     <main>
-      <section className="container-page py-16 sm:py-20">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Protection des données</p>
-        <h1 className="mt-4 font-display text-[clamp(2.3rem,5.5vw,3.75rem)] leading-[1.05]">Politique de confidentialité et RGPD</h1>
-        <p className="mt-5 text-base text-foreground/65">www.onlyclik.com</p>
+      <section className="container-page py-12 sm:py-16 lg:py-20">
+        <header className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto mb-5 flex size-12 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-primary">
+            <ShieldCheck size={22} />
+          </div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Protection des données</p>
+          <h1 className="mt-4 font-display text-[clamp(2.35rem,6.5vw,4.25rem)] leading-[1.02]">
+            Politique de confidentialité <span className="text-primary">& RGPD</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-foreground/65 sm:text-lg">
+            Découvrez simplement comment OnlyClik collecte, utilise, protège et conserve vos données personnelles.
+          </p>
+        </header>
 
-        <div className="mt-10 space-y-5">
+        <nav className="mx-auto mt-8 flex max-w-4xl gap-2 overflow-x-auto pb-2" aria-label="Sommaire">
           {sections.map((section) => (
-            <section key={section.title} className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-              <h2 className="font-display text-2xl leading-tight">{section.title}</h2>
-              <div className="mt-4 text-sm leading-7 text-foreground/75 sm:text-base">{section.content}</div>
-            </section>
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className="shrink-0 rounded-full border border-border px-4 py-2 text-sm text-foreground/65 transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+            >
+              {section.title}
+            </a>
           ))}
-        </div>
+        </nav>
+
+        <article className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-3xl border border-border bg-card">
+          {sections.map((section, index) => {
+            const Icon = section.icon
+            return (
+              <section
+                id={section.id}
+                key={section.title}
+                className={`scroll-mt-28 px-6 py-7 sm:px-9 sm:py-9 ${index !== sections.length - 1 ? 'border-b border-border' : ''}`}
+              >
+                <div className="flex items-start gap-4 sm:gap-5">
+                  <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-mist text-primary sm:size-10">
+                    <Icon size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="font-display text-xl leading-tight sm:text-2xl">{section.title}</h2>
+                    <div className="mt-3 max-w-3xl text-sm leading-7 text-foreground/70 sm:text-base">{section.content}</div>
+                  </div>
+                </div>
+              </section>
+            )
+          })}
+        </article>
       </section>
     </main>
   )
